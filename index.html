@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ISFT universiteti fanlar jadvali va SQL bazasi loyihasi." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#071b43" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Universitet fanlar jadvali | ISFT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+  <header class="hero" id="home">
+    <img class="hero-image" src="image.png" alt="ISFT Instituti, Universitet fanlar jadvali va SQL" fetchpriority="high" />
+    <div class="hero-light hero-light-one" aria-hidden="true"></div>
+    <div class="hero-light hero-light-two" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <button class="code-trigger" id="openCode" type="button">
+      <span class="code-trigger-icon" aria-hidden="true">&lt;/&gt;</span>
+      <span>Kodlarni ko‘rish</span>
+      <span class="code-trigger-arrow" aria-hidden="true">›</span>
+    </button>
+    <a class="hero-scroll" href="#timeline">
+      <span class="scroll-chevron" aria-hidden="true"></span>
+      <span>Slaydni ko‘rish uchun pastga tushiring</span>
+    </a>
+    <span class="hero-index" aria-hidden="true">ISFT / DATABASE PROJECT</span>
+  </header>
+
+  <main>
+    <section class="scroll-stage" id="timeline" aria-label="SQL mavzusidagi kadrlar">
+      <div class="sticky-viewport">
+        <canvas id="frameCanvas" aria-label="SQL loyihasi animatsiyasi"></canvas>
+        <div class="timeline-shade" aria-hidden="true"></div>
+        <div class="data-stream" aria-hidden="true">
+          <span>SELECT * FROM fanlar</span>
+          <span>JOIN guruhlar ON guruh_id</span>
+          <span>ORDER BY hafta_kuni</span>
+        </div>
+        <div class="slide-stage" id="slideStage" aria-hidden="true">
+          <div class="slide-spark" id="slideSpark"></div>
+          <figure class="slide-frame" id="slideFrame">
+            <img id="slideImage" alt="Loyiha slaydi" />
+          </figure>
+        </div>
+        <div class="timeline-topline">
+          <span class="live-dot"></span>
+          <span>ISFT · SQL DATABASE</span>
+          <span class="timeline-line"></span>
+          <span>SCROLL TO EXPLORE</span>
+        </div>
+        <div class="scroll-hint" id="scrollHint">
+          <span class="scroll-hint-icon" aria-hidden="true">↓</span>
+          <span>Davom etish uchun pastga aylantiring</span>
+        </div>
+        <div class="frame-badge">
+          <span class="frame-dot"></span>
+          <span id="frameNumber">001</span><span class="frame-total">/ 300</span>
+        </div>
+        <div class="loader-overlay" id="loaderOverlay" role="status" aria-live="polite">
+          <div class="loader-box">
+            <div class="loader-emblem" aria-hidden="true"><span>SQL</span></div>
+            <p class="loader-kicker">ISFT · FANLAR JADVALI</p>
+            <p class="loader-text">Loyihaning kadr va rasmlari yuklanmoqda</p>
+            <div class="loader-percent" id="loadPercent">0%</div>
+            <div class="loader-track" role="progressbar" aria-label="Fayllar yuklanishi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loaderTrack">
+              <div class="loader-fill" id="loaderFill"></div>
+            </div>
+            <span class="loader-note" id="loaderNote">Tayyorlanmoqda</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="code-modal" id="codeModal" aria-hidden="true" hidden>
+    <div class="modal-backdrop" aria-hidden="true"></div>
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <header class="modal-topbar">
+        <button class="back-button" id="backButton" type="button" hidden>
+          <span aria-hidden="true">←</span><span>Orqaga</span>
+        </button>
+        <div class="modal-brand"><span class="brand-led"></span><span>ISFT / SQL WORKSPACE</span></div>
+        <button class="modal-close" id="closeModal" type="button" aria-label="Oynani yopish">×</button>
+      </header>
+      <div class="modal-content">
+        <section class="menu-view" data-view="menu">
+          <p class="modal-eyebrow">DATABASE EXPLORER · 2025</p>
+          <h1 id="modalHeading">Loyiha kodlari</h1>
+          <p class="modal-intro">Universitet bazasi va SQL jadvallarini ko‘ring.</p>
+          <div class="menu-actions">
+            <button class="menu-card" type="button" data-open="database">
+              <span class="menu-card-icon" aria-hidden="true">01</span>
+              <span class="menu-card-copy"><strong>Universitet bazasi</strong><small>fanlar_jadvali.sql · asosiy baza</small></span>
+              <span class="menu-card-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="menu-card" type="button" data-open="tables">
+              <span class="menu-card-icon" aria-hidden="true">02</span>
+              <span class="menu-card-copy"><strong>Jadvallar</strong><small>11 ta so‘rov · SQL fayllari</small></span>
+              <span class="menu-card-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="modal-footnote"><span class="footnote-rule"></span><span>POSTGRESQL · UTF-8</span><span class="footnote-rule"></span></div>
+        </section>
+
+        <section class="tables-view" data-view="tables" hidden>
+          <p class="modal-eyebrow">SQL FILES · 11 QUERIES</p>
+          <h1>Jadvallar</h1>
+          <p class="modal-intro">Ko‘rish uchun faylni tanlang.</p>
+          <div class="table-list" id="tableList"></div>
+        </section>
+
+        <section class="viewer-view" data-view="viewer" hidden>
+          <div class="file-toolbar">
+            <div class="file-title"><span class="file-type">SQL</span><span id="fileName">fanlar_jadvali.sql</span></div>
+            <button class="copy-button" id="copyCode" type="button" aria-label="SQL kodini nusxalash">
+              <span class="copy-icon" aria-hidden="true">▢</span><span id="copyLabel">Nusxalash</span>
+            </button>
+          </div>
+          <div class="code-scroll" id="codeScroll" tabindex="0" aria-label="SQL manba kodi">
+            <pre class="code-pre"><code id="codeContent"></code></pre>
+          </div>
+          <div class="viewer-status"><span class="status-led"></span><span id="lineCount">SQL · tayyor</span><span class="status-encoding">UTF-8</span></div>
+        </section>
+      </div>
+      <div class="modal-corner modal-corner-a" aria-hidden="true"></div>
+      <div class="modal-corner modal-corner-b" aria-hidden="true"></div>
+      <div class="modal-grid" aria-hidden="true"></div>
+      <div class="modal-query" aria-hidden="true">SELECT · JOIN · GROUP BY · ORDER BY</div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
